@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Calculadora Matemática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100;14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">
+            <i class="fas fa-calculator"></i>
+            <h1>Unidade<span class="orange"> 1</span></h1>
+        </div>
+    </header>
+
+    <!-- Navegação por Abas -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab1')">
+            <i class="fas fa-chart-line"></i>
+            <span>Razão</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab2')">
+            <i class="fas fa-arrow-right-arrow-left"></i>
+            <span>Regra de 3</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab3')">
+            <i class="fas fa-percent"></i>
+            <span>Porcentagem</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab4')">
+            <i class="fas fa-chart-simple"></i>
+            <span>Aumento/Desconto</span>
+        </button>
+    </div>
+
+    <!-- Conteúdo das Abas -->
+    <div class="tabs-container">
+        
+        <!-- ABA 1 - RAZÃO -->
+        <div class="tab-content active" id="tab1">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Calculadora de Razão</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <label>Primeiro valor (A)</label>
+                            <input type="number" id="r1" placeholder="Ex: 8" class="input">
+                        </div>
+                        <div class="ratio-separator">:</div>
+                        <div class="input-wrapper">
+                            <label>Segundo valor (B)</label>
+                            <input type="number" id="r2" placeholder="Ex: 12" class="input">
+                        </div>
+                    </div>
+                    <button onclick="Razao()" class="btn btn-primary">
+                        <i class="fas fa-calculator"></i> Calcular Razão
+                    </button>
+                    <div id="resRazao" class="result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 2 - REGRA DE 3 -->
+        <div class="tab-content" id="tab2">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-arrow-right-arrow-left"></i>
+                    <h2>Regra de Três</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Sub-abas para Regra de 3 -->
+                    <div class="sub-tabs">
+                        <button class="sub-tab-btn active" onclick="switchSubTab('simples')">Simples</button>
+                        <button class="sub-tab-btn" onclick="switchSubTab('composta')">Composta</button>
+                    </div>
+
+                    <!-- Regra de 3 Simples -->
+                    <div class="subtab-content active" id="simples">
+                        <div class="proportion-box">
+                            <div class="prop-row">
+                                <div class="prop-cell">
+                                    <input type="number" id="a1" placeholder="A" class="input prop-input">
+                                </div>
+                                <div class="prop-arrow">→</div>
+                                <div class="prop-cell">
+                                    <input type="number" id="b1" placeholder="B" class="input prop-input">
+                                </div>
+                            </div>
+                            <div class="prop-row">
+                                <div class="prop-cell">
+                                    <input type="number" id="c1" placeholder="C" class="input prop-input">
+                                </div>
+                                <div class="prop-arrow">→</div>
+                                <div class="prop-cell">
+                                    <div class="prop-x">X</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="radio-group">
+                            <label class="radio">
+                                <input type="radio" name="tipoRegra" value="direta" checked>
+                                <span>Direta</span>
+                            </label>
+                            <label class="radio">
+                                <input type="radio" name="tipoRegra" value="inversa">
+                                <span>Inversa</span>
+                            </label>
+                        </div>
+                        
+                        <button onclick="Regra3Simples()" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Calcular X
+                        </button>
+                        <div id="resRegraSimples" class="result"></div>
+                    </div>
+
+                    <!-- Regra de 3 Composta -->
+                    <div class="subtab-content" id="composta">
+                        <div class="composta-header">
+                            <h3>Grandezas</h3>
+                            <button onclick="addMagnitude()" class="btn btn-small">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                        
+                        <div id="magnitudes-container" class="magnitudes-container">
+                            <div class="magnitude-card">
+                                <div class="mag-header">
+                                    <i class="fas fa-cube"></i>
+                                    <span>Grandeza 1</span>
+                                    <button onclick="removeMagnitude(this)" class="btn-icon"><i class="fas fa-trash"></i></button>
+                                </div>
+                                <div class="mag-inputs">
+                                    <input type="number" placeholder="Valor 1" class="input mag-val1">
+                                    <input type="number" placeholder="Valor 2" class="input mag-val2">
+                                    <select class="relation-type">
+                                        <option value="direta">Direta</option>
+                                        <option value="inversa">Inversa</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="unknown-box">
+                            <label>O valor desconhecido (X) está na posição:</label>
+                            <div class="unknown-options">
+                                <label class="radio">
+                                    <input type="radio" name="unknownPos" value="1" checked>
+                                    <span>Valor 1</span>
+                                </label>
+                                <label class="radio">
+                                    <input type="radio" name="unknownPos" value="2">
+                                    <span>Valor 2</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button onclick="Regra3Composta()" class="btn btn-primary">
+                            <i class="fas fa-microchip"></i> Calcular Regra Composta
+                        </button>
+                        <div id="resRegraComposta" class="result"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 3 - PORCENTAGEM -->
+        <div class="tab-content" id="tab3">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-percent"></i>
+                    <h2>Calculadora de Porcentagem</h2>
+                </div>
+                <div class="card-body">
+                    <div class="percent-layout">
+                        <div class="percent-card">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Quanto é</span>
+                            <div class="percent-input-group">
+                                <input type="number" id="p" placeholder="%" class="input percent-input">
+                                <span>% de</span>
+                                <input type="number" id="n" placeholder="Valor" class="input percent-input">
+                            </div>
+                            <button onclick="Porcentagem()" class="btn btn-primary">
+                                <i class="fas fa-equals"></i> Calcular
+                            </button>
+                        </div>
+                    </div>
+                    <div id="resPorcentagem" class="result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 4 - AUMENTO/DESCONTO -->
+        <div class="tab-content" id="tab4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Aumento e Desconto</h2>
+                </div>
+                <div class="card-body">
+                    <div class="value-group">
+                        <label>Valor original</label>
+                        <input type="number" id="valorOperacao" placeholder="Ex: 1000" class="input">
+                    </div>
+                    <div class="value-group">
+                        <label>Percentual (%)</label>
+                        <input type="number" id="percOperacao" placeholder="Ex: 15" class="input">
+                    </div>
+                    <div class="action-buttons">
+                        <button onclick="Aumento()" class="btn btn-success">
+                            <i class="fas fa-arrow-up"></i> Aumentar
+                        </button>
+                        <button onclick="Desconto()" class="btn btn-danger">
+                            <i class="fas fa-arrow-down"></i> Descontar
+                        </button>
+                    </div>
+                    <div id="resOperacao" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
